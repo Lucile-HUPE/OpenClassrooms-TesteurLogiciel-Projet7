@@ -186,3 +186,33 @@ footer nav ul {
 	margin: 2em
 }
 
+.filters {
+	display: flex;
+	justify-content: center;
+	margin-top: 50px;
+	margin-bottom: 50px;
+	gap: 10px;
+}
+
+.filter {
+	border-style: solid;
+	border-radius: 60px;
+	border-width: 1px;
+	border-color: #1D6154;
+	font-family: 'Syne';
+	font-weight: 700;
+	font-size: 16px;
+	min-width: 100px;
+	height: 37px;
+	text-align: center;
+}
+
+.unselected_filter {
+	background-color: white;
+	color: #1D6154;
+}
+
+.selected_filter {
+	background-color: #1D6154;
+	color: white;
+}
