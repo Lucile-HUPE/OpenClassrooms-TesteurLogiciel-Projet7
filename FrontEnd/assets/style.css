@@ -243,16 +243,24 @@ nav img {
 
 nav a {
 	text-decoration: none;
+	color: black;
 }
 
 nav .current-page {
 	font-weight: bold;
 }
 
-nav a:visited {
-	color: black;
-}
-
 #login a {
 	color: #3D3D3D;
+}
+
+.error-msg {
+	font-family: 'Work Sans';
+	font-size: 1.2em;
+	color: red;
+	margin: 20px;
+}
+
+.disabled {
+	display: none;
 }

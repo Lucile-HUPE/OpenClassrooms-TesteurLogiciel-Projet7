@@ -1,6 +1,8 @@
 let filters = document.querySelector(".filters");
 let gallery = document.querySelector(".gallery");
 let currentFilterButton = null;
+const token = window.localStorage.getItem("token");
+console.log(token);
 
 const responseWorks = await fetch("http://localhost:5678/api/works");
 const works = await responseWorks.json();
