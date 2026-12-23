@@ -2,13 +2,31 @@ let filters = document.querySelector(".filters");
 let gallery = document.querySelector(".gallery");
 let currentFilterButton = null;
 const token = window.localStorage.getItem("token");
-console.log(token);
 
 const responseWorks = await fetch("http://localhost:5678/api/works");
 const works = await responseWorks.json();
 
 const responseCategories = await fetch("http://localhost:5678/api/categories");
 const categories = await responseCategories.json();
+
+let editBanner = document.querySelector(".edit-banner");
+let portfolioEdit = document.querySelector(".portfolio-edit");
+let loginLink = document.querySelector(".login-link");
+
+if (!token) {
+    editBanner.classList.add("disabled");
+    portfolioEdit.classList.add("disabled");
+}
+else {
+    filters.classList.add("disabled");
+    loginLink.innerHTML = `<a href="#">logout</a>`;
+    let logout = document.querySelector(".login-link a");
+    logout.addEventListener("click", () => {
+        console.log("Clicked:", logout.href);
+        window.localStorage.removeItem("token");
+        window.location.href = "index.html";
+    });
+}
 
 generateWorks(works);
 generateCategories();
